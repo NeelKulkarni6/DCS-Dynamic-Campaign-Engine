@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DCS Dynamic Campaign Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Playable real time dynamic campaign for DCS World: live war map, mission board, ground and air orders, news, graph and DCS mission files.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="map" tabindex="0" aria-label="Live war map"></canvas>
+  <header id="top"></header>
+  <div id="days"></div>
+  <nav id="tools" aria-label="Map tools"></nav>
+  <aside id="dock" hidden></aside>
+  <div id="log" aria-live="off"></div>
+  <div id="cmd" hidden></div>
+  <div id="news" hidden></div>
+  <footer id="stat"></footer>
+  <div id="tip" hidden></div>
+  <div id="menu" hidden></div>
+  <div id="over" hidden></div>
+  <div id="toast" aria-live="polite"></div>
+</div>
+<noscript>This program needs JavaScript.</noscript>
+<!-- the war (no screen needed) -->
+<script src="js/util.js"></script>
+<script src="js/config.js"></script>
+<script src="js/units.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/names.js"></script>
+<script src="js/front.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/sam.js"></script>
+<script src="js/air.js"></script>
+<script src="js/pilot.js"></script>
+<script src="js/eco.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/hq.js"></script>
+<script src="js/news.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/cheats.js"></script>
+<script src="js/route.js"></script>
+<script src="js/career.js"></script>
+<script src="js/ops.js"></script>
+<!-- DCS missions -->
+<script src="js/dcs/loadouts.js"></script>
+<script src="js/dcs/templates.js"></script>
+<script src="js/dcs/lua.js"></script>
+<script src="js/dcs/zip.js"></script>
+<script src="js/dcs/miz.js"></script>
+<script src="js/dcs/splash.js"></script>
+<script src="js/dcs/link.js"></script>
+<!-- the screen -->
+<script src="js/ui/sprites.js"></script>
+<script src="js/ui/ground.js"></script>
+<script src="js/ui/map.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/panels.js"></script>
+<script src="js/ui/waypoints.js"></script>
+<script src="js/ui/settings.js"></script>
+<script src="js/ui/help.js"></script>
+<script src="js/ui/brief.js"></script>
+<script src="js/ui/graph.js"></script>
+<script src="js/ui/film.js"></script>
+<script src="js/ui/sound.js"></script>
+<script src="js/ui/newsui.js"></script>
+<script src="js/ui/setup.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

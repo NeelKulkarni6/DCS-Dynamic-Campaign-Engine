@@ -1,0 +1,4 @@
+// Puts the three pictures of every map into its data file, so the program also works when index.html is opened by a double click.
+// node tools/add_pics.cjs <folder with Map_f10.jpg, Map_sat.jpg, Map_base.jpg>
+const fs = require("fs"), path = require("path"), src = process.argv[2] || path.join(__dirname, "../app/img");
+for (const m of ["Syria", "Caucasus", "PersianGulf", "SinaiMap", "Iraq", "Kola", "GermanyCW"]) { const p = path.join(__dirname, "../app/data/" + m + ".js"); let s = fs.readFileSync(p, "utf8"); s = s.replace(/,"pic":\{[^}]*\}(?=\};?\s*$)/, ""); const uri = (k) => "data:image/jpeg;base64," + fs.readFileSync(path.join(src, m + "_" + k + ".jpg")).toString("base64"), i = s.lastIndexOf("}"); s = s.slice(0, i) + ',"pic":' + JSON.stringify({ map: uri("f10"), sat: uri("sat"), base: uri("base") }) + s.slice(i); fs.writeFileSync(p, s); console.log(m, Math.round(s.length / 1024) + " KB"); }

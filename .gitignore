@@ -1,0 +1,4 @@
+*.exe
+*.miz
+__pycache__/
+node_modules/

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DCS Dynamic Campaign Engine</title>
+<meta name="claude:search" content="Outline and guide of a live war campaign for the flight simulator DCS World. It shows with pictures how a session goes, how the front line, strategic targets, operations and missions work, what is inside a DCS mission file, a checklist of every wish and where it is, and how to change the program later. White page with blue and red fields that meet at a drawn front line. Also: design document, manual, feature list, Falcon BMS style campaign.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10171c);--ink:light-dark(#15212a,#e9eff3);--dim:light-dark(#4d5c66,#a3b3bd);--line:light-dark(#d3d9dd,#2b3942);--panel:light-dark(#f1f3f1,#18222a);--blue:light-dark(#155f9e,#10497b);--red:light-dark(#b23422,#86281b);--bt:light-dark(#155f9e,#7fc0f3);--rt:light-dark(#a52e1d,#ff9a88);--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:49px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--cond);line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:700}h3{font-size:24px;font-weight:600}h4{font-size:19px;font-weight:600}
+p{margin:0;max-width:68ch}a{color:var(--bt)}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(34px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:19px;line-height:1.5;margin-top:14px}.dim{color:var(--dim)}
+.scroll{overflow-x:auto}
+.f{color:#fff}.f a{color:#fff}.f .dim{color:#ffffffd0}.fb{background:var(--blue)}.fr{background:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.4vw,52px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th{text-align:start;font:600 16px var(--cond);color:var(--dim);padding:0 14px 8px 0}td{border-top:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.4em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.4em;color:var(--dim);font-weight:400}.stack td:empty{display:none}}
+:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;background:var(--blue);color:#fff;overflow:clip}
+.hero>svg{position:absolute;top:0;right:0;width:54%;height:100%}
+.hero .in{position:relative;padding:clamp(30px,5vw,66px) 0 0}
+.hero h1{font-size:clamp(40px,6.2vw,52px);font-weight:700;max-width:12ch}
+.hero p{max-width:min(43ch,44%);font-size:19px;line-height:1.48;margin-top:14px}
+.hero .go{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 22px;background:#fff;color:#123f66;font:600 19px var(--cond);text-decoration:none;border-radius:3px}
+.hero .go:hover{background:#e5eef5}
+.hero figure{margin:clamp(26px,3.6vw,44px) 0 0}.hero img{width:100%;border:1px solid #0b1419;border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 -6px 50px #0006}
+nav{position:relative;background:#0e161b;color:#fff}nav .scroll{display:flex;gap:4px;max-width:1240px;margin-inline:auto}nav a{flex:none;color:#d6e2ea;text-decoration:none;font:600 17px var(--cond);padding:14px 14px;white-space:nowrap}nav a:hover{color:#fff;text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+@media(max-width:760px){.hero>svg{width:36%}.hero h1{max-width:9ch}.hero p{max-width:62%;font-size:17.5px}}
+</style>
+<header class="hero band" style="padding-bottom:0">
+<svg viewBox="0 0 700 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+<defs><path id="fl" d="M120 -20C100 40 170 70 152 130S40 190 70 262s118 58 96 132-150 40-140 126 130 60 118 142-96 84-70 160 60 60 50 130"/></defs>
+<path d="M120 -20C100 40 170 70 152 130S40 190 70 262s118 58 96 132-150 40-140 126 130 60 118 142-96 84-70 160 60 60 50 130H1700V-20Z" style="fill:var(--red)"/>
+<use href="#fl" fill="none" stroke="#fff" stroke-width="15"/><use href="#fl" fill="none" style="stroke:var(--blue)" stroke-width="6" transform="translate(-3.5)"/><use href="#fl" fill="none" style="stroke:var(--red)" stroke-width="6" transform="translate(3.5)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><g transform="translate(262 96)"><path d="M0-34 34 0 0 34-34 0Z" fill="#ffffff22"/><ellipse rx="15" ry="8"/></g><g transform="translate(386 190)"><path d="M0-34 34 0 0 34-34 0Z" fill="#ffffff22"/><path d="M-17-17 17 17M17-17-17 17"/></g><g transform="translate(232 300)"><path d="M0-34 34 0 0 34-34 0Z" fill="#ffffff22"/><ellipse rx="15" ry="8"/></g><g transform="translate(540 112)"><path d="M0-34 34 0 0 34-34 0Z" fill="#ffffff22"/><circle r="5" fill="#fff"/></g><g transform="translate(518 292)" opacity=".8"><path d="M0-34 34 0 0 34-34 0Z" fill="#ffffff22"/><path d="M-34 0H34"/></g></g>
+<path d="M214 104c-30 12-52 14-74 6M192 290c-26-8-50-22-66-42" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/>
+</svg>
+<div class="in"><h1>DCS Dynamic Campaign Engine</h1>
+<p>A live war for DCS World. Two sides plan, fly, drive, shoot and repair in real time for 30 days. Watch it, command it, or fly any mission of it in DCS. What you do there comes back into the war.</p>
+<a class="go" href="https://claude.ai/artifact/5o2NtfxXDyNXXVfCmFXPeR">Play it in the browser</a>
+<figure><img src="pic/map.jpg" width="1600" height="900" alt="The live map of the war in Syria: a winding front line between blue and red ground, companies on both sides, jets in the air and the mission board on the right"></figure></div>
+</header>
+<nav aria-label="Sections"><div class="scroll"><a href="#evening">One evening</a><a href="#front">The front</a><a href="#targets">Targets</a><a href="#fun">Why it stays fun</a><a href="#missions">Missions</a><a href="#dcs">Inside DCS</a><a href="#command">You in command</a><a href="#wishes">Your wish list</a><a href="#files">Files</a><a href="#open">Still open</a></div></nav>
+
+<style>
+#evening ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:clamp(30px,4vw,54px)}
+#evening li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(18px,3vw,44px);align-items:center}
+#evening li:nth-child(even){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}#evening li:nth-child(even)>div{order:2}#evening li img{border-radius:5px;border:1px solid var(--line)}#evening h3{font-size:29px}#evening li p{margin-top:9px}
+@media(max-width:820px){#evening li,#evening li:nth-child(even){grid-template-columns:minmax(0,1fr)}#evening li:nth-child(even)>div{order:0}}
+</style>
+<section class="band" id="evening"><div class="in"><h2>One evening with it</h2>
+<ol>
+<li><div><h3>Start a war in under a minute</h3><p>Pick one of seven maps, the enemy, the skill of both sides, how dense the SAM belts are and how many jets there are. Name your pilot. Press start.</p><p class="dim">Ten places to save, and it saves by itself.</p></div><img src="pic/start.jpg" width="1300" height="780" loading="lazy" alt="The start window with maps, sides, skill and SAM density"></li>
+<li><div><h3>Let it run and look around</h3><p>From real time up to one hour per second. Zoom from the whole theater down to single tanks that shoot at each other. Everything you see is really there: every vehicle, jet, missile and crater belongs to the war.</p></div><img src="pic/fight.jpg" width="1300" height="780" loading="lazy" alt="Close up of a tank fight at the front with tracers and smoke"></li>
+<li><div><h3>Take a mission, or an urgent call</h3><p>Headquarters plans flights all the time from what the war needs. The board fills up while the clock runs, like in Falcon BMS. Every few hours something urgent comes in, and it counts one and a half times.</p></div><img src="pic/board.jpg" width="1300" height="780" loading="lazy" alt="The mission board with an urgent call, the current operation and a strike package"></li>
+<li><div><h3>Read the briefing</h3><p>Your jet big at the top, the area on a map, the target from above, who flies with you, the route with few points, radios and threats. Change the loadout, the weather, the route, or fly it in another jet.</p></div><img src="pic/brief.jpg" width="1300" height="860" loading="lazy" alt="A briefing with map, target picture, aircraft and route"></li>
+<li><div><h3>Fly it in DCS and come home to a changed war</h3><p>One click writes the mission into <b>Saved Games\DCS\Missions</b>. After you leave DCS the program reads the log. The debriefing says what you hit and what it changed: the front, the operation, your momentum.</p></div><img src="pic/debrief.jpg" width="1300" height="860" loading="lazy" alt="A debriefing that lists the results and what they changed in the war"></li>
+</ol></div></section>
+
+<style>
+#front .two{align-items:center}.loop{width:100%;height:auto;display:block}.loop text{font:600 21px var(--cond);fill:#fff}.loop .s{font:400 15.5px Barlow,sans-serif;fill:#ffffffd8}
+#ch{width:100%;height:340px;display:block;margin-top:20px}#ch text{font:15px Barlow,sans-serif;fill:#fff}#ch .n{font:600 18px var(--cond)}
+</style>
+<section class="band f fb" id="front"><div class="in"><div class="two"><div><h2>The front moves for a reason</h2><p class="lead">Nothing on the map is decoration. Fuel, shells and new tanks come from strategic sites, roll to the front and fight there. Take one away and you see it two days later at the line.</p><p style="margin-top:14px">Each side has about 40 to 55 companies of 5 or 6 vehicles. They take roads and open ground, avoid forest and mountains, dig in, break, pull back and refit. A company that ends up behind the enemy line for some hours is lost. The line bends around them, so it never cuts through a company that still holds.</p></div>
+<svg class="loop" viewBox="0 0 560 420" role="img" aria-label="Strategic sites feed air bases and companies, both move the front line, and a moving front brings new sites into reach"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M178 78C232 40 312 36 372 66"/><path d="m360 48 14 19-23 5"/><path d="M470 128c26 50 26 98 4 142"/><path d="m490 258-17 16-7-23"/><path d="M372 346c-58 32-128 32-184 4"/><path d="m196 368-10-20 24-1"/><path d="M92 280c-20-46-20-92-2-136"/><path d="m74 156 17-17 7 23"/></g>
+<g><rect x="8" y="62" width="170" height="76" rx="4" fill="#0003" stroke="#fff" stroke-width="2"/><text x="24" y="94">Strategic sites</text><text class="s" x="24" y="118">fuel, shells, tanks</text><rect x="374" y="50" width="178" height="76" rx="4" fill="#0003" stroke="#fff" stroke-width="2"/><text x="390" y="82">Air bases</text><text class="s" x="390" y="106">jets need fuel, runway</text><rect x="374" y="278" width="178" height="76" rx="4" fill="#0003" stroke="#fff" stroke-width="2"/><text x="390" y="310">Companies</text><text class="s" x="390" y="334">supply, morale, cover</text><rect x="8" y="284" width="178" height="76" rx="4" fill="#0003" stroke="#fff" stroke-width="2"/><text x="24" y="316">Front line</text><text class="s" x="24" y="340">brings sites in reach</text></g></svg></div>
+<h3 style="margin-top:clamp(30px,4vw,50px)">Without you the war is a draw. With you it tips.</h3><p class="dim" id="chn" style="margin-top:6px">Strength of RED in two test wars with the same start in Syria. The player is made up: two missions a day, seven of ten go well.</p>
+<svg id="ch" role="img" aria-label="Strength of RED over 30 days without a player and with a player who flies two missions a day"></svg></div></section>
+
+<section class="band" id="targets"><div class="in"><h2>Strategic targets you feel</h2><p class="lead">Each side has around twenty. A destroyed site is rebuilt after about two days or opens again somewhere else, so there is always something worth hitting.</p>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Target</th><th>What it does</th><th>When you hit it</th></tr></thead><tbody id="sit"></tbody></table></div></section>
+
+<style>
+#fun .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px);margin-top:20px}#fun .ops>div{border-top:1px solid #ffffff66;padding:14px 0 18px}#fun .ops p{margin-top:4px}#fun h3{margin-top:36px}
+@media(max-width:720px){#fun .ops{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band f fr" id="fun"><div class="in"><h2>Why it stays fun after the third evening</h2><p class="lead">A live war can feel like a spreadsheet when nothing asks for you. So there is always a goal you chose, something urgent, and a clear answer to what your last flight changed.</p>
+<h3>Operations: choose one of three, win its reward</h3><div class="ops" id="ops"></div>
+<h3>Urgent calls: only from things that really happen</h3><div class="ops" id="cal"></div>
+<h3>Momentum, aces and the last blow</h3><p style="margin-top:8px">Every good mission lifts your whole side for a day or two: companies fight better, RED repairs slower. The bar on the board shows it. RED pilots who collect kills become aces with a name, and headlines when somebody stops them. When RED drops below a third of its strength, headquarters offers the last operation: three air bases, and the war is as good as over.</p></div></section>
+
+<style>
+#missions figure{margin:24px 0 0}#missions svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:6px}#missions svg text{font:600 19px var(--cond);fill:var(--ink)}#missions svg .s{font:400 15px Barlow,sans-serif;fill:var(--dim)}
+#missions ul{margin:0;padding-left:20px}#missions li{margin:7px 0;max-width:66ch}
+</style>
+<section class="band" id="missions"><div class="in"><h2>Missions: about 30 minutes, few waypoints</h2>
+<div class="scroll"><figure style="min-width:640px"><svg viewBox="0 0 1200 330" role="img" aria-label="A flight plan in the shape of a diamond: takeoff, ingress, target, egress, landing, with tankers and radar plane behind and an escort beside">
+<path d="M846-10c-22 46 40 74 22 128s-66 62-34 112 34 60 12 110H1210V-10Z" style="fill:var(--red)" opacity=".16"/><path d="M846-10c-22 46 40 74 22 128s-66 62-34 112 34 60 12 110" fill="none" style="stroke:var(--red)" stroke-width="5"/>
+<g fill="none" style="stroke:var(--ink)" stroke-width="4"><path d="M150 196 742 92 1010 172 742 262Z"/></g>
+<g style="fill:var(--bg);stroke:var(--ink)" stroke-width="4"><circle cx="150" cy="196" r="13"/><circle cx="742" cy="92" r="13"/><circle cx="742" cy="262" r="13"/></g><path d="M1010 152 1031 188H989Z" style="fill:var(--red)"/>
+<text x="112" y="238">Takeoff and landing</text><text class="s" x="112" y="260">hot on the runway</text><text x="654" y="60">Ingress</text><text x="712" y="306">Egress</text><text x="1042" y="176">Target</text><text class="s" x="1042" y="198">always complete</text>
+<path d="M196 214 756 118 996 184" fill="none" style="stroke:var(--bt)" stroke-width="4" stroke-dasharray="12 9"/><text x="470" y="206" style="fill:var(--bt)">Escort and SEAD fly the same way</text>
+<g fill="none" style="stroke:var(--dim)" stroke-width="3"><rect x="236" y="34" width="150" height="26" rx="13"/><rect x="420" y="34" width="150" height="26" rx="13"/></g><text x="236" y="26">Radar plane</text><text class="s" x="252" y="53">30,000 ft</text><text x="420" y="26">Two tankers</text><text class="s" x="436" y="53">20,000 ft</text></svg></figure></div>
+<div class="two" style="margin-top:26px"><ul><li>Ingress, target, egress and the landing. One more point only where a SAM ring is in the way.</li><li>An F-14 gets three points, the landing included.</li><li>Heights above 2,000 ft are always full thousands.</li><li>Drag any point on the big map or in the briefing, for every mission on the board.</li></ul><ul><li>Packages stand together on the board with lines from the escort to the flight it protects.</li><li>Bomber raids with B-1B, B-52H, Tu-22M3, Tu-95 and Tu-160 come now and then, always with an escort you can fly.</li><li>A runway strike closes a base for days.</li><li>Close support breaks RED companies. Ours next to them attack at once.</li></ul></div>
+<table class="stack" style="margin-top:26px"><thead><tr><th>Mission</th><th>Your job</th><th>Jets you can fly it in</th></tr></thead><tbody id="tsk"></tbody></table></div></section>
+
+<section class="band f fb" id="dcs"><div class="in"><h2>What is inside the DCS mission</h2><p class="lead">The same war, frozen for the moment you take off. Companies stand where they stand on the campaign map, the front line is the same curve, and what you kill stays dead.</p>
+<div class="two" style="margin-top:26px"><div id="dc1"></div><div id="dc2"></div></div></div></section>
+<style>#dcs .two>div>div{border-top:1px solid #ffffff66;padding:12px 0 16px}#dcs .two p{margin-top:3px}</style>
+
+<section class="band" id="command"><div class="in"><div class="two"><div><h2>You in command</h2><p class="lead">You can play the whole war without opening DCS.</p>
+<table style="margin-top:18px"><tbody id="cmd"></tbody></table></div><div><img src="pic/losses.jpg" width="1100" height="760" loading="lazy" alt="The numbers window with the casualty count of both sides, losses and one chart" style="border-radius:5px;border:1px solid var(--line)"><p class="dim" style="margin-top:9px">Casualties are counted from what is really lost: killed, disabled, captured or missing. Only three charts are left, and the war can be watched as a film.</p>
+<img src="pic/news.jpg" width="1300" height="860" loading="lazy" alt="The news page with headlines made from the events of the war" style="border-radius:5px;border:1px solid var(--line);margin-top:22px"><p class="dim" style="margin-top:9px">Stories come from the events of your war, also when a pilot is shot down. Pop ups are rare, and a right click removes one.</p></div></div></div></section>
+
+<style>
+#wishes .gr{margin-top:30px}#wishes table{margin-top:10px}#wishes td{padding-block:8px}#wishes tr td:first-child{width:46%}
+</style>
+<section class="band" id="wishes" style="background:var(--panel)"><div class="in"><h2>Your wish list, and where each wish is</h2><div id="wl"></div></div></section>
+
+<section class="band" id="files"><div class="in"><div class="two"><div><h2>The files, and changing them with an AI</h2><p class="lead">The zip holds the Windows program and everything it is made of. Plain JavaScript, no build step.</p><p style="margin-top:14px">Put a folder <b>app</b> next to the program and it uses that one. Change a file, reload the page, done. Give an AI the whole folder and tell it to read <b>AGENTS.md</b> first: it holds your rules, a map of the code, every balance number and the tests.</p><p style="margin-top:14px">Start on the gaming PC: unpack, double click <b>DCS Dynamic Campaign Engine.exe</b>. Windows warns because the program is not signed: More info, then Run anyway.</p></div>
+<table><tbody id="fil"></tbody></table></div></div></section>
+
+<section class="band f fr" id="open"><div class="in"><h2>Still open, honestly</h2><div class="two" style="margin-top:20px"><div><h3>Checked</h3><p style="margin-top:8px" id="chk"></p></div><div><h3>Not checked yet</h3><p style="margin-top:8px">No mission has been opened in DCS itself, because this was built without your PC. Reading results from the DCS log is written and tested with made up logs, not with a real one. So the first mission is the real test: open it, fly it, come back and see if the debriefing fits. If something is odd, the file <b>Saved Games\DCS\Logs\dcs.log</b> tells why.</p><p style="margin-top:12px">When the slider for ground units is low, one vehicle in DCS can stand for two in the war. Your own target is always complete.</p></div></div></div></section>
+<footer class="band" style="padding-block:26px"><p class="in dim">Aircraft pictures are screenshots from the open DCS Retribution project. Satellite and height data are listed in docs/CREDITS.md. DCS World is a product of Eagle Dynamics, this is a fan project.</p></footer>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),rows=(id,L)=>$(id).innerHTML=L.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${(r.length>2?H[id]:[])?.[i]||''}">${c}</td>`).join('')+'</tr>').join(''),H={sit:['Target','Does','Effect'],tsk:['Mission','Job','Jets']};
+rows('sit',D.sites);rows('tsk',D.tasks);rows('cmd',D.command);rows('fil',D.files);
+const blk=([h,...p])=>`<div><h4>${h}</h4>${p.map((x,i)=>`<p${i?' class="dim"':''}>${x}</p>`).join('')}</div>`;
+$('ops').innerHTML=D.ops.map(blk).join('');$('cal').innerHTML=D.calls.map(blk).join('');const m=Math.ceil(D.dcs.length/2);$('dc1').innerHTML=D.dcs.slice(0,m).map(blk).join('');$('dc2').innerHTML=D.dcs.slice(m).map(blk).join('');
+$('wl').innerHTML=D.wishes.map(([h,L])=>`<div class="gr"><h3>${h}</h3><table><tbody>${L.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`).join('');$('chk').textContent=D.checked;
+const svg=$('ch'),draw=()=>{const W=svg.clientWidth,h=340,l=52,r=W<560?14:150,t=16,b=34,X=d=>l+(W-l-r)*d/30,Y=v=>t+(h-t-b)*(1-v/100),line=L=>L.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');svg.setAttribute('viewBox',`0 0 ${W} ${h}`);
+let s='';for(const v of[0,50,100])s+=`<path d="M${l} ${Y(v)}H${W-r}" stroke="#ffffff55"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v}%</text>`;for(const d of[0,5,10,15,20,25,30])s+=`<text x="${X(d)}" y="${h-8}" text-anchor="middle">${d?'day '+d:'start'}</text>`;
+s+=`<path d="M${l} ${Y(25)}H${W-r}" stroke="#fff" stroke-dasharray="3 6"/><text x="${l+8}" y="${Y(25)+19}">RED gives up below 25%</text>`;const a=D.alone,p=D.player,e=p[p.length-1],z=a[a.length-1];s+=`<path d="${line(a)}" fill="none" stroke="#ffffffb0" stroke-width="3"/><path d="${line(p)}" fill="none" stroke="#ffc9bf" stroke-width="5" stroke-linejoin="round"/><circle cx="${X(e[0])}" cy="${Y(e[1])}" r="7" fill="#ffc9bf"/>`;
+s+=W<560?`<text class="n" x="${X(z[0])-4}" y="${Y(z[1])-12}" text-anchor="end">Without a player</text><text class="n" x="${Math.min(X(e[0])+12,W-120)}" y="${Y(e[1])-14}">You win, day ${Math.ceil(e[0])}</text>`:`<text class="n" x="${X(z[0])+10}" y="${Y(z[1])+6}">Without a player</text><text class="n" x="${X(e[0])+14}" y="${Y(e[1])+6}">You win on day ${Math.ceil(e[0])}</text>`;svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);draw();
+}
+</script>
+</body>
+</html>
