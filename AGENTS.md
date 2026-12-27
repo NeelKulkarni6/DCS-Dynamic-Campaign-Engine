@@ -103,3 +103,5 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsg
 ## What has not been tested on a real PC with DCS
 
 The missions were checked with pydcs and with a fake of the DCS script engine, not inside DCS itself. If something looks wrong there, `Saved Games\DCS\Logs\dcs.log` tells why. Search for `DCGLIVE` and `SCRIPTING`.
+
+`node tools/one_file.cjs <file.html>` packs everything into one HTML file that works by double click.
