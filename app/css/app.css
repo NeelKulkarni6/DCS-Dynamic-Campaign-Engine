@@ -152,3 +152,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font:600 13px var(--
 @media (max-width:860px){.casu{grid-template-columns:1fr}}
 /* a window is open: messages go below it and never cover its text */
 #over:not([hidden]) ~ #toast{top:auto;bottom:14px;left:50%}
+
+/* list of units in a mission */
+.ucols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;align-items:start}.list.ul li{padding:4px 8px;font-size:13.5px;border-left:3px solid #4aa3ec;margin:2px 0}.list.ul li.ur{border-left-color:#ef5b4c}details>summary{cursor:pointer;padding:2px 0}details[open]>summary{margin-bottom:8px}#wunits{max-height:46vh;overflow:auto}

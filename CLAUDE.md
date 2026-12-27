@@ -20,6 +20,9 @@ Read this first. It tells you how the campaign works, where things are, how to t
 - Every mission has a radar plane at 30,000 ft, boom and basket tankers at 20,000 ft for both sides, and a drone over the front with laser code 1688.
 - A jet with laser guided bombs always has a targeting pod. The F/A-18C always carries the ATFLIR.
 - The front line and the units must be the same in the war and in the DCS mission. `test/t_same.cjs` checks it.
+- The F-15E and the bombers are for the AI only (`ai: 1` and `bomb` in `units.js`). They are in the war but never offered to the player.
+- Missions hold as many units of the war as possible (`G.MISSION` in `dcs/miz.js`). Everything within 48 miles of the fight goes in complete, only above the limit companies send fewer vehicles. The briefing page Units and the war log say what stayed out and why.
+- About one radar missile in seven hits, never a sure kill. A close support jet destroys about one vehicle per sortie.
 - Missions take about 30 minutes (slider in the settings). It must run smoothly and never break down.
 
 ## How it is built
@@ -48,6 +51,7 @@ Everything that is saved lives in `w.W` (plain data). Objects have an `id`, `w.g
 | `news.js` | Turns events into log lines and stories |
 | `sim.js` | The clock. `step(dt)` calls everything, `guard` keeps one mistake from stopping the war, `sane()` checks once an hour |
 | `career.js`, `cheats.js` | Rank and medals, cheats |
+| `warlog.js` | The war log. Listens to the engine and writes one line per thing that happens. The engine works without it. `ui/logfile.js` stores the lines in IndexedDB and makes the text file |
 | `ui/` | `app.js` loop, mouse, top bar. `map.js` drawing. `ground.js` close up ground. `panels.js` side panels. `brief.js` briefing. `settings.js`, `film.js`, `sound.js`, `help.js`, `graph.js`, `newsui.js`, `setup.js`, `waypoints.js` |
 | `dcs/miz.js` | Builds the mission from the live war |
 | `dcs/lua.js` | The script that runs inside DCS |
@@ -82,11 +86,12 @@ node test/t_miz.cjs <folder> Syria      writes test missions
 python test/check_miz.py <folder>       opens them with pydcs
 python test/check_lua.py <folder>       runs the script with a fake DCS
 node test/t_server.cjs <program>        the Windows program
+node test/t_log.cjs                     war log, unit page, F-15E (needs Playwright)
 node test/t_folder.cjs                  the DCS folder in the browser (needs Playwright)
 node test/t_monkey.cjs Syria 400 1      random clicks in a browser (needs Playwright)
 ```
 
-Good values: 6 to 12 jets lost per side and day, front between about -30 and +30 with a mean near 0, strength of both sides within 10 points after 30 days without a player, median mission length 28 to 33 minutes, `t_same` and `t_target` without problems. A made up player with two missions a day (`t_hero`) wins between day 8 and day 22, with one a day mostly on points.
+Good values: 10 to 35 jets lost per side and day (RED loses more), 12 to 18 percent of the radar missiles hit, front between about -30 and +30 with a mean near 0, strength of both sides within 10 points after 30 days without a player, median mission length 28 to 33 minutes, `t_same` and `t_target` without problems. A made up player with two missions a day (`t_hero`) wins between day 10 and day 30, with one a day mostly on points.
 
 ## Windows program
 

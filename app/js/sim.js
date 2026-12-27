@@ -7,7 +7,7 @@
   Object.assign(G.War.prototype, {
     every(k, s) { const T = (this.W.tm = this.W.tm || {}), t = this.t; if (t >= (T[k] || 0)) { T[k] = t + s; return true; } return false; },
     // one part of the war must never stop the rest: a mistake in one place is written down and the war goes on
-    guard(name, fn) { if (G.STRICT) return fn(); try { return fn(); } catch (e) { const L = (this.W.err = this.W.err || []); if (L.length < 40) L.push([Math.round(this.t), name, String((e && e.stack) || e).slice(0, 400)]); this.bad = (this.bad || 0) + 1; if (this.bad < 6) console.error("DCG", name, e); } },
+    guard(name, fn) { if (G.STRICT) return fn(); try { return fn(); } catch (e) { const L = (this.W.err = this.W.err || []); if (L.length < 40) L.push([Math.round(this.t), name, String((e && e.stack) || e).slice(0, 400)]); if (this.rec) this.rec("ERROR", name + " " + String((e && e.stack) || e).slice(0, 400).replace(/\s*\n\s*/g, " / ")); this.bad = (this.bad || 0) + 1; if (this.bad < 6) console.error("DCG", name, e); } },
     step(dt) {
       const W = this.W; if (W.over && !W.on) return; W.t += dt; const g = (n, f) => this.guard(n, f);
       g("air", () => this.airStep(dt)); if (W.ms.length) g("missiles", () => this.missiles(dt)); g("ground", () => this.groundStep(dt)); g("sea", () => this.seaStep(dt));

@@ -8,15 +8,15 @@
     chase: { CAP: 38, SWEEP: 46, INT: 90, ESC: 26 }, // how far they go after enemies, miles
     odds: { CAP: 1, SWEEP: 1.15, INT: 0.8, ESC: 0.8 }, // own strength divided by theirs that they want before they accept a fight
     merge: 1.2, // odds they want before they go closer than 9 miles. Below that they shoot from far away and leave
-    shot: 0.82, wait: 0.2, // share of the missile range where rookies shoot, and how much closer good crews let the enemy come
+    shot: 0.74, wait: 0.2, // share of the missile range where rookies shoot, and how much closer good crews let the enemy come
     crank: 26, cold: 80, // seconds: flying across after a shot, flying away from a bad fight
     see: { sam: 0.95, aam: 0.9, ir: 0.55, harm: 0 }, // chance to notice a missile
-    dodge: { drag: 0.32, notch: 0.3, break: 0.42, low: 0.28 }, // what is left of its hit chance when the crew defends like that
+    dodge: { drag: 0.42, notch: 0.38, break: 0.5, low: 0.36 }, // what is left of its hit chance when the crew defends like that
     blind: 1.35, // a missile nobody saw hits more often
     press: 0.22, // chance that a strike goes on through a SAM ring without SEAD
     wait4: 540, // seconds a strike waits outside a ring for SEAD to do its work
     joker: 0.3, // hours of fuel beyond the way home where they stop looking for new fights
-    lossOk: 0.018, care: 13, // losses per sortie a headquarters accepts, and how fast it gets careful above that
+    lossOk: 0.05, care: 6, // losses per sortie a headquarters accepts, and how fast it gets careful above that
   });
   const FIGHT = P.chase, near = (a, b, d) => Math.abs(a.x - b.x) < d && Math.abs(a.y - b.y) < d && U.dist(a, b) < d;
 

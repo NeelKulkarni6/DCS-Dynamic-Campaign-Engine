@@ -1,0 +1,29 @@
+// Keeps the lines of the war log (js/warlog.js) in the storage of the browser and makes the text file.
+// Lines wait in memory for a few seconds, then they go to IndexedDB in one piece while the browser has nothing else to do.
+(function (G) {
+  "use strict";
+  const X = G.UI, U = G.U, K = (X.logs = {}); let db = null, seq = Date.now(), mem = [], busy = 0, size = {};
+  const open = () => (db = db || new Promise((ok) => { try { const q = indexedDB.open("dcg.warlog", 1); q.onupgradeneeded = () => { q.result.createObjectStore("part", { keyPath: ["war", "n"] }); }; q.onsuccess = () => ok(q.result); q.onerror = q.onblocked = () => ok(null); } catch (e) { ok(null); } }));
+  const run = async (mode, f) => { const d = await open(); if (!d) return undefined; return new Promise((ok) => { try { const t = d.transaction("part", mode), r = f(t.objectStore("part")); t.oncomplete = () => ok(r ? r.result ?? true : true); t.onerror = t.onabort = () => ok(undefined); } catch (e) { ok(undefined); } }); };
+  const range = (id) => IDBKeyRange.bound([id, 0], [id, Infinity]);
+  // move the waiting lines into the storage
+  K.flush = async function (w = X.A && X.A.w) {
+    if (!w || !w._log || !w._log.length || busy) return; busy = 1; const L = w._log; w._log = []; const s = L.join("\n") + "\n", id = w.W.id, part = { war: id, n: ++seq, name: w.W.name, at: Date.now(), s }; size[id] = (size[id] || 0) + s.length; if ((await run("readwrite", (o) => o.put(part))) === undefined) { mem.push(part); let n = 0; for (const p of mem) n += p.s.length; while (n > 6e7) n -= mem.shift().s.length; } busy = 0;
+  };
+  const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 2500 }) : (f) => setTimeout(f, 60); setInterval(() => { const w = X.A && X.A.w; if (w && w._log && w._log.length) idle(() => K.flush(w)); }, 5000);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) K.flush(); }); addEventListener("pagehide", () => K.flush());
+  // the whole log of a war
+  K.text = async function (w) { while (busy) await new Promise((r) => setTimeout(r, 20)); await K.flush(w); const id = w.W.id, P = ((await run("readonly", (o) => o.getAll(range(id)))) || []); const L = (Array.isArray(P) ? P : []).concat(mem.filter((p) => p.war === id)).sort((a, b) => a.n - b.n); return L.map((p) => p.s); };
+  K.download = async function () {
+    const w = X.A.w; if (!w) return X.toast("Start or open a war first.", true); X.toast("Putting the war log together."); w.recState(true); const parts = await K.text(w), W = w.W, o = X.opts();
+    const head = ["DCS Dynamic Campaign Engine, war log", `War: ${W.name}, map ${W.map}, id ${W.id}, seed ${W.seed}`, `Written on ${new Date().toString()}, the war is at ${U.stamp(w.t)}`, `Browser: ${navigator.userAgent}`, `Screen: ${innerWidth} x ${innerHeight}, sharpness ${window.devicePixelRatio || 1}, processor cores ${navigator.hardwareConcurrency || "?"}`, `Settings: ${JSON.stringify(o)}`, `Result: ${W.over ? JSON.stringify(W.over) : "still running"}. Missions flown by you: ${W.played}. Cheats used: ${W.cheated ? "yes" : "no"}.`, "", "How to read it: day and time of the war, kind of line, text. Positions are miles from the top left corner of the map, x to the east, y to the south.", "# is the number of a flight, company, site or base. It is the same everywhere in this file and in the names of the units in DCS.", "When a war was opened again from an older save, a WAR line says so and the time jumps back.", "", ""].join("\n");
+    const r = await X.download(("War log " + W.name + " day " + U.day(w.t)).replace(/[^\w ]+/g, "") + ".txt", new Blob([head, ...parts], { type: "text/plain" })); if (r) X.toast(r);
+  };
+  // only logs of the wars that were played last stay, so the storage does not fill up
+  K.tidy = async function () { const all = await run("readonly", (o) => o.getAllKeys()); if (!Array.isArray(all)) return; const last = {}; for (const [w, n] of all) last[w] = Math.max(last[w] || 0, n); const now = X.A.w && X.A.w.W.id; for (const id of Object.keys(last).sort((a, b) => last[b] - last[a]).slice(6)) if (id !== now) await run("readwrite", (o) => o.delete(range(id))); };
+  K.clear = async () => { const w = X.A.w; if (!w) return; mem = mem.filter((p) => p.war !== w.W.id); await run("readwrite", (o) => o.delete(range(w.W.id))); w._log = []; w.recState(true); X.toast("The log of this war starts new from now."); };
+  // how well the program runs, once a minute of real time
+  let fr = 0, t0 = performance.now(), worst = 0, lf = 0; const tick = (now) => { requestAnimationFrame(tick); if (lf) worst = Math.max(worst, now - lf); lf = now; fr++; if (now - t0 > 60000) { const w = X.A && X.A.w, A = X.A; if (w && !document.hidden) w.rec("PROGRAM", `${Math.round((fr * 1000) / (now - t0))} pictures per second, longest wait ${Math.round(worst)} ms, clock ${A.paused ? "stopped" : A.speed + "x"}, map zoom ${A.v ? A.v.k.toFixed(1) : "?"}, window ${A.over || "map"}${performance.memory ? ", memory " + Math.round(performance.memory.usedJSHeapSize / 1e6) + " MB" : ""}`); fr = 0; t0 = now; worst = 0; } }; requestAnimationFrame(tick); addEventListener("error", (e) => { const w = X.A && X.A.w; if (w) w.rec("ERROR", `${e.message} ${(e.filename || "").split("/").pop()}:${e.lineno}`); }); addEventListener("unhandledrejection", (e) => { const w = X.A && X.A.w; if (w) w.rec("ERROR", "promise " + ((e.reason && e.reason.stack) || e.reason)); });
+  // every button the player presses
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("button"), w = X.A && X.A.w; if (!b || !w) return; const d = b.dataset; w.rec("PLAYER", `presses "${(b.textContent || b.getAttribute("aria-label") || d.tip || "").trim().replace(/\s+/g, " ").slice(0, 60)}"${d.do ? " (" + d.do + (d.id ? " #" + d.id : "") + (d.v ? " " + d.v : "") + ")" : ""}`); }, true); setTimeout(() => K.tidy(), 8000);
+})(globalThis.DCG);

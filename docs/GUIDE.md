@@ -22,6 +22,10 @@ Firefox and Safari cannot do step 3. Save the mission file there by hand, and af
 
 You do not need anything else: no Python, no install, no change to DCS files.
 
+## When something looks wrong
+
+Settings, War log, "Download the war log". It is a text file with every flight, shot, bomb, order, company and DCS mission of the war, with day and time, and why units were left out of a mission. An AI or a human can find most mistakes with it.
+
 ## You need in DCS
 
 The map you play, the Supercarrier module, and at least one of the player aircraft. If you do not own the planned jet, the briefing offers the same mission in another one.

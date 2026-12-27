@@ -11,7 +11,7 @@ AI="F-16C_50 FA-18C_hornet F-14B F-15C F-15ESE A-10C_2 AV8BNA F-4E-45MC B-1B B-5
 AI=[x for p in AI.split("|") for x in ([p] if "Reaper" in p else p.split())]
 # modules a player may own and fly instead of the planned jet
 EX="M-2000C Mirage-F1EE AJS37 F-100D F-86F_FC MB-339A C-101CC SA342L UH-1H OH58D A-10A F-14A-135-GR Su-25T CH-47Fbl1".split()
-PLAYER="F-16C_50 FA-18C_hornet F-14B F-14A-135-GR F-15C F-15ESE A-10C_2 A-10A AV8BNA F-4E-45MC F-5E-3 AH-64D_BLK_II OH58D UH-1H M-2000C Mirage-F1EE AJS37 F-100D F-86F_FC MB-339A C-101CC JF-17 MiG-21Bis MiG-29A Ka-50_3 Mi-24P SA342L CH-47Fbl1".split()
+PLAYER="F-16C_50 FA-18C_hornet F-14B F-14A-135-GR F-15C A-10C_2 A-10A AV8BNA F-4E-45MC F-5E-3 AH-64D_BLK_II OH58D UH-1H M-2000C Mirage-F1EE AJS37 F-100D F-86F_FC MB-339A C-101CC JF-17 MiG-21Bis MiG-29A Ka-50_3 Mi-24P SA342L CH-47Fbl1".split()
 allp={**planes.plane_map,**helicopters.helicopter_map}
 miss=[t for t in AI+EX+PLAYER if t not in allp]; print("not in pydcs:",miss)
 types=[t for t in dict.fromkeys(AI+EX+PLAYER) if t in allp]

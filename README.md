@@ -25,7 +25,7 @@ No exe to trust, no install, and you don't have to touch MissionScripting.lua.
 
 ## The war
 
-The front line is drawn around where the companies actually are. Each side has around 45 of them with five or six vehicles each. The ones around your target are in the DCS mission too, in the same spots, so if the map shows a tank company outside a town, it's there when you fly over.
+The front line is drawn around where the companies actually are. Each side has around 45 of them with five or six vehicles each. The ones around the fight are in the DCS mission too, all of them, in the same spots, so if the map shows a tank company outside a town, it's there when you fly over.
 
 ![Companies along the front in Cold War Germany](docs/images/4-front-close-up.jpg)
 
@@ -54,6 +54,7 @@ And a running count of what it all costs:
 - A drone over the front that lases targets on 1688 and can't be shot down
 - Smoke, tracers and artillery along the front
 - An F10 menu to tell the closest company to attack, hold, fall back or go to your mark
+- A page in the briefing that lists every unit in the mission before you make it
 - Sliders for how many ground units and aircraft your PC can take
 - Switches for quiet AI radio, splash damage and AI that never runs out of fuel
 
@@ -61,7 +62,7 @@ And a running count of what it all costs:
 
 Syria, Caucasus, Persian Gulf, Sinai, Iraq, Kola and Cold War Germany. You're BLUE (USA and NATO) with a carrier. RED can be Russia, China, Iran, Iraq or Syria.
 
-Headquarters plans missions for the F-16C, F/A-18C, F-14B, F-15C, F-15E, A-10C II, AV-8B, F-4E and AH-64D. Fly something else? Switch the aircraft in the briefing. There are 28 modules to pick from.
+Headquarters plans missions for the F-16C, F/A-18C, F-14B, F-15C, A-10C II, AV-8B, F-4E and AH-64D. Fly something else? Switch the aircraft in the briefing. There are 27 modules to pick from. The F-15E and the big bombers fly too, but only with AI crews.
 
 ## Try it
 
@@ -85,6 +86,6 @@ For DCS you need the map, the Supercarrier module and one of the aircraft.
 
 The war itself has run through full 30 day campaigns on all seven maps. The DCS side is newer. The mission files pass every check I can run outside the game, but the missions, the folder link and the part that reads your results back still need real flight time. There's also a switch that opens seats in your flight for friends, and that's untested.
 
-If something breaks, send me your dcs.log and tell me which map and mission it was. I also want to hear what you'd add.
+If something breaks, download the war log in the settings and send it to me with your dcs.log. It has everything that happened in your war. I also want to hear what you'd add.
 
 Want to mod it? It's plain JavaScript with no build step. `docs/GUIDE.md` shows what is where.

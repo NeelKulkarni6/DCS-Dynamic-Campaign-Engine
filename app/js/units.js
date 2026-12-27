@@ -8,7 +8,7 @@
     "F/A-18C": { n: "F/A-18C Hornet", v: 465, vm: 610, alt: 25000, h: 2.1, aam: 4, ir: 2, ag: 1.35, harm: 2, f: 1.0, sp: "f18", pic: "f18", dcs: "FA-18C_hornet", cv: 1, rm: 28, arh: 1, can: "CAP SWEEP ESC INT SEAD DEAD STR OCA CAS BAI SHIP" },
     "F-14B": { n: "F-14B Tomcat", v: 470, vm: 680, alt: 28000, h: 2.6, aam: 6, ir: 2, ag: 0.9, harm: 0, f: 1.08, sp: "f14", pic: "f14", dcs: "F-14B", cv: 1, rm: 44, arh: 1, can: "CAP SWEEP ESC INT STR OCA BAI" },
     "F-15C": { n: "F-15C Eagle", v: 480, vm: 700, alt: 30000, h: 2.8, aam: 6, ir: 2, ag: 0, harm: 0, f: 1.15, sp: "f15", pic: "f15c", dcs: "F-15C", rm: 31, arh: 1, can: "CAP SWEEP ESC INT" },
-    "F-15E": { n: "F-15E Strike Eagle", v: 480, vm: 640, alt: 24000, h: 3.0, aam: 4, ir: 2, ag: 1.6, harm: 0, f: 0.95, sp: "f15", pic: "f15e", dcs: "F-15ESE", rm: 28, arh: 1, can: "CAP ESC INT DEAD STR OCA CAS BAI" },
+    "F-15E": { ai: 1, n: "F-15E Strike Eagle", v: 480, vm: 640, alt: 24000, h: 3.0, aam: 4, ir: 2, ag: 1.6, harm: 0, f: 0.95, sp: "f15", pic: "f15e", dcs: "F-15ESE", rm: 28, arh: 1, can: "CAP ESC INT DEAD STR OCA CAS BAI" },
     "A-10C": { n: "A-10C II Warthog", v: 290, vm: 340, alt: 14000, h: 3.2, aam: 0, ir: 2, ag: 1.7, harm: 0, f: 0.4, sp: "a10", pic: "a10", dcs: "A-10C_2", can: "CAS BAI STR" },
     "AV-8B": { n: "AV-8B Harrier", v: 430, vm: 520, alt: 18000, h: 1.7, aam: 0, ir: 2, ag: 0.9, harm: 1, f: 0.6, sp: "av8", pic: "av8", dcs: "AV8BNA", cv: 1, can: "CAS BAI STR OCA SEAD" },
     "F-4E": { n: "F-4E Phantom II", v: 460, vm: 640, alt: 22000, h: 2.0, aam: 4, ir: 2, ag: 1.0, harm: 1, f: 0.78, sp: "f4", pic: "f4", dcs: "F-4E-45MC", rm: 15, can: "CAP SWEEP ESC INT SEAD STR OCA CAS BAI" },
